@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ca023pvbx50vm"]
+
+[ext_resource type="Script" uid="uid://btrfo0qou12rw" path="res://main/entity/character.gd" id="1_ksjp5"]
+[ext_resource type="Script" uid="uid://dcjum60g0aump" path="res://main/component/animation_component.gd" id="2_f5fle"]
+
+[node name="Character" type="CharacterBody2D" unique_id=1621238906 node_paths=PackedStringArray("body_sprite", "body_collision")]
+script = ExtResource("1_ksjp5")
+body_sprite = NodePath("CanvasGroup/Sprite2D")
+body_collision = NodePath("CollisionShape2D")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1976228416]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=599839788]
+
+[node name="CombatRoot" type="Node2D" parent="CanvasGroup" unique_id=115457503]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2018650364]
+
+[node name="Components" type="Node" parent="." unique_id=1143384871]
+
+[node name="AnimationComponent" type="Node" parent="Components" unique_id=1907226266 node_paths=PackedStringArray("anim_player")]
+script = ExtResource("2_f5fle")
+anim_player = NodePath("../../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1960030881]

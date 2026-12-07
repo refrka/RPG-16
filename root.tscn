@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cofpjfuq8om4"]
+
+[ext_resource type="Script" uid="uid://bih48np6vnb2x" path="res://root.gd" id="1_pq8q7"]
+
+[node name="Root" type="Node" unique_id=194263749 node_paths=PackedStringArray("ray", "snapped_checkbox")]
+script = ExtResource("1_pq8q7")
+ray = NodePath("Node2D/RayCast2D")
+snapped_checkbox = NodePath("CheckBox")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1273671903]
+
+[node name="RayCast2D" type="RayCast2D" parent="Node2D" unique_id=364712309]
+position = Vector2(292, 170)
+
+[node name="CheckBox" type="CheckBox" parent="." unique_id=1832383691]
+offset_left = 545.0
+offset_top = 17.0
+offset_right = 629.0
+offset_bottom = 41.0
+text = "snapped"
