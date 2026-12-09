@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cavkh2e4gjjqu"]
+
+[ext_resource type="PackedScene" uid="uid://ca023pvbx50vm" path="res://main/entity/character.tscn" id="1_bubdy"]
+[ext_resource type="Texture2D" uid="uid://bk2x0v886l5c8" path="res://system/textures/characters/thief_sprite_texture.png" id="2_3gnvd"]
+[ext_resource type="Script" uid="uid://debajxh25g8a8" path="res://main/entity/entity_def.gd" id="2_b6fn6"]
+[ext_resource type="Script" uid="uid://c22xjjn525bl3" path="res://main/component/movement_component.gd" id="4_7p0vb"]
+[ext_resource type="Script" uid="uid://dqtr4htvaosj1" path="res://main/component/behavior_component.gd" id="5_vdn5b"]
+
+[sub_resource type="Resource" id="Resource_uhj5l"]
+script = ExtResource("2_b6fn6")
+entity_id = &"thief"
+metadata/_custom_type_script = "uid://debajxh25g8a8"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhj5l"]
+size = Vector2(10, 14)
+
+[node name="Thief" unique_id=1621238906 node_paths=PackedStringArray("components") instance=ExtResource("1_bubdy")]
+def = SubResource("Resource_uhj5l")
+components = [NodePath("Components/AnimationComponent"), NodePath("Components/MovementComponent"), NodePath("Components/BehaviorComponent")]
+
+[node name="Sprite2D" parent="CanvasGroup" parent_id_path=PackedInt32Array(1976228416) index="0" unique_id=599839788]
+position = Vector2(0, -8)
+texture = ExtResource("2_3gnvd")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2018650364]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_uhj5l")
+
+[node name="MovementComponent" type="Node" parent="Components" parent_id_path=PackedInt32Array(1143384871) index="1" unique_id=2079124933 node_paths=PackedStringArray("nav_agent")]
+script = ExtResource("4_7p0vb")
+nav_agent = NodePath("../../NavigationAgent2D")
+metadata/_custom_type_script = "uid://c22xjjn525bl3"
+
+[node name="BehaviorComponent" type="Node" parent="Components" parent_id_path=PackedInt32Array(1143384871) index="2" unique_id=1427517003]
+script = ExtResource("5_vdn5b")
+temperament = 1
+metadata/_custom_type_script = "uid://dqtr4htvaosj1"
+
+[node name="NavigationAgent2D" parent="." index="4" unique_id=270897949]
+avoidance_enabled = true
+debug_enabled = true
+
+[node name="FaceDirRay" parent="." index="6" unique_id=246732833]
+position = Vector2(0, -7)

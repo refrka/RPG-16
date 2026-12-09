@@ -1,5 +1,5 @@
-class_name Component extends Node
 
+class_name Component extends Node
 
 
 var active:= false

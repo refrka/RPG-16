@@ -1,20 +1,38 @@
 [gd_scene format=3 uid="uid://cofpjfuq8om4"]
 
 [ext_resource type="Script" uid="uid://bih48np6vnb2x" path="res://root.gd" id="1_pq8q7"]
+[ext_resource type="Script" uid="uid://b6ac6s1cqshlm" path="res://system/input_config.gd" id="2_pyidc"]
+[ext_resource type="PackedScene" uid="uid://bfbvvx2v6mw82" path="res://main/entity/player.tscn" id="3_vvh5c"]
+[ext_resource type="PackedScene" uid="uid://cavkh2e4gjjqu" path="res://main/entity/characters/thief.tscn" id="4_28aoi"]
 
-[node name="Root" type="Node" unique_id=194263749 node_paths=PackedStringArray("ray", "snapped_checkbox")]
+[sub_resource type="Resource" id="Resource_pq8q7"]
+script = ExtResource("2_pyidc")
+game_state = 1
+allowed_actions = Array[StringName]([&"move_left", &"move_right", &"move_up", &"move_down"])
+metadata/_custom_type_script = "uid://b6ac6s1cqshlm"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_aajxx"]
+vertices = PackedVector2Array(670.6875, 371.10938, -23.773438, 378.8828, -15.2109375, -10.0703125, 659.28125, -14.921875)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-25, -20, -34, 389, 681, 381, 669, -25)])
+
+[node name="Root" type="Node" unique_id=194263749 node_paths=PackedStringArray("thief")]
 script = ExtResource("1_pq8q7")
-ray = NodePath("Node2D/RayCast2D")
-snapped_checkbox = NodePath("CheckBox")
+launch_mode = 1
+input_configs = Array[ExtResource("2_pyidc")]([SubResource("Resource_pq8q7")])
+thief = NodePath("NavigationRegion2D/Thief")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1273671903]
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=627606895]
+navigation_polygon = SubResource("NavigationPolygon_aajxx")
 
-[node name="RayCast2D" type="RayCast2D" parent="Node2D" unique_id=364712309]
-position = Vector2(292, 170)
+[node name="Player" parent="NavigationRegion2D" unique_id=1621238906 instance=ExtResource("3_vvh5c")]
+position = Vector2(204, 121)
+collision_layer = 1
+collision_mask = 1
+motion_mode = 0
 
-[node name="CheckBox" type="CheckBox" parent="." unique_id=1832383691]
-offset_left = 545.0
-offset_top = 17.0
-offset_right = 629.0
-offset_bottom = 41.0
-text = "snapped"
+[node name="Thief" parent="NavigationRegion2D" unique_id=1483380348 instance=ExtResource("4_28aoi")]
+position = Vector2(313, 243)
+collision_layer = 1
+collision_mask = 1
+motion_mode = 0

@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://btrfo0qou12rw" path="res://main/entity/character.gd" id="1_ksjp5"]
 [ext_resource type="Script" uid="uid://dcjum60g0aump" path="res://main/component/animation_component.gd" id="2_f5fle"]
+[ext_resource type="Script" uid="uid://bo3ue7bgcarkd" path="res://main/state/state_machine.gd" id="3_va6gu"]
+[ext_resource type="Script" uid="uid://1ycl55clbixp" path="res://main/state/body/body_idle_state.gd" id="4_3sqem"]
+[ext_resource type="Script" uid="uid://7u86blsnxm0u" path="res://main/sensor/sensor.gd" id="5_3sqem"]
 
-[node name="Character" type="CharacterBody2D" unique_id=1621238906 node_paths=PackedStringArray("body_sprite", "body_collision")]
+[node name="Character" type="CharacterBody2D" unique_id=1621238906 node_paths=PackedStringArray("body_sprite", "body_collision", "components", "state_machine")]
+collision_layer = 3
+collision_mask = 2
+motion_mode = 1
 script = ExtResource("1_ksjp5")
 body_sprite = NodePath("CanvasGroup/Sprite2D")
 body_collision = NodePath("CollisionShape2D")
+components = [NodePath("Components/AnimationComponent")]
+state_machine = NodePath("StateMachine")
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1976228416]
 
@@ -15,11 +23,34 @@ body_collision = NodePath("CollisionShape2D")
 [node name="CombatRoot" type="Node2D" parent="CanvasGroup" unique_id=115457503]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2018650364]
+debug_color = Color(0.64705884, 0.52156866, 0.14117648, 0)
+
+[node name="VisionSensor" type="Area2D" parent="." unique_id=690603420 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("5_3sqem")
+collision_shape = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://7u86blsnxm0u"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisionSensor" unique_id=1742700639]
 
 [node name="Components" type="Node" parent="." unique_id=1143384871]
 
-[node name="AnimationComponent" type="Node" parent="Components" unique_id=1907226266 node_paths=PackedStringArray("anim_player")]
+[node name="AnimationComponent" type="Node" parent="Components" unique_id=1907226266 node_paths=PackedStringArray("anim_player", "face_dir_ray")]
 script = ExtResource("2_f5fle")
 anim_player = NodePath("../../AnimationPlayer")
+face_dir_ray = NodePath("../../FaceDirRay")
+
+[node name="StateMachine" type="Node" parent="." unique_id=915002160 node_paths=PackedStringArray("body_states", "initial_body_state")]
+script = ExtResource("3_va6gu")
+body_states = [NodePath("BodyIdleState")]
+initial_body_state = NodePath("BodyIdleState")
+metadata/_custom_type_script = "uid://bo3ue7bgcarkd"
+
+[node name="BodyIdleState" type="Node" parent="StateMachine" unique_id=400057036]
+script = ExtResource("4_3sqem")
+metadata/_custom_type_script = "uid://1ycl55clbixp"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=270897949]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1960030881]
+
+[node name="FaceDirRay" type="RayCast2D" parent="." unique_id=246732833]
