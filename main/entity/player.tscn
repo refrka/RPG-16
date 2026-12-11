@@ -28,14 +28,18 @@ vframes = 4
 position = Vector2(0, -7.5)
 shape = SubResource("RectangleShape2D_uhj5l")
 
+[node name="MeleeSensor" parent="." index="3" unique_id=52129452]
+position = Vector2(0, -7)
+
+[node name="CollisionShape2D" parent="MeleeSensor" index="0" unique_id=1515604935]
+position = Vector2(6, 0)
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
 [node name="MovementComponent" type="Node" parent="Components" parent_id_path=PackedInt32Array(1143384871) index="1" unique_id=906576289 node_paths=PackedStringArray("nav_agent")]
 script = ExtResource("4_uhj5l")
 nav_agent = NodePath("../../NavigationAgent2D")
 mode = 2
 metadata/_custom_type_script = "uid://c22xjjn525bl3"
 
-[node name="NavigationAgent2D" parent="." index="4" unique_id=270897949]
-avoidance_enabled = true
-
-[node name="FaceDirRay" parent="." index="6" unique_id=246732833]
+[node name="FaceDirRay" parent="." index="8" unique_id=246732833]
 position = Vector2(0, -7)

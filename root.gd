@@ -9,6 +9,9 @@ extends Node
 @export var thief: Entity
 
 
+@export var command_set: CommandSet
+
+
 
 func _ready() -> void:
 
@@ -31,7 +34,6 @@ func _ready() -> void:
 
 
 
-
 func _unhandled_input(event: InputEvent) -> void:
 
 	var movement_component = thief.get_component(MovementComponent)
@@ -40,9 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		var target_position = thief.get_global_mouse_position()
 
-		var dir = Utility.get_cardinal_vector(thief.global_position.direction_to(thief.get_global_mouse_position()))
-
-		movement_component.set_nav_target(target_position)
+		command_set.execute_all({"actor": thief, "target_position": target_position})
 
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == 2:
 

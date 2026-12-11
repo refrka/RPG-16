@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Game="*uid://bsjg0tyrr5f8b"
 Utility="*uid://dlivl6pbqornu"
 Inputs="*uid://cpky4qmat352m"
+Events="*uid://clw4ixf0bsv6l"
 
 [debug]
 

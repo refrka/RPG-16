@@ -4,15 +4,18 @@
 [ext_resource type="Script" uid="uid://dcjum60g0aump" path="res://main/component/animation_component.gd" id="2_f5fle"]
 [ext_resource type="Script" uid="uid://bo3ue7bgcarkd" path="res://main/state/state_machine.gd" id="3_va6gu"]
 [ext_resource type="Script" uid="uid://1ycl55clbixp" path="res://main/state/body/body_idle_state.gd" id="4_3sqem"]
+[ext_resource type="Script" uid="uid://dqtr4htvaosj1" path="res://main/component/behavior_component.gd" id="4_88q1p"]
 [ext_resource type="Script" uid="uid://7u86blsnxm0u" path="res://main/sensor/sensor.gd" id="5_3sqem"]
 
-[node name="Character" type="CharacterBody2D" unique_id=1621238906 node_paths=PackedStringArray("body_sprite", "body_collision", "components", "state_machine")]
+[node name="Character" type="CharacterBody2D" unique_id=1621238906 node_paths=PackedStringArray("body_sprite", "body_collision", "vision_sensor", "melee_sensor", "components", "state_machine")]
 collision_layer = 3
 collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_ksjp5")
 body_sprite = NodePath("CanvasGroup/Sprite2D")
 body_collision = NodePath("CollisionShape2D")
+vision_sensor = NodePath("VisionSensor")
+melee_sensor = NodePath("MeleeSensor")
 components = [NodePath("Components/AnimationComponent")]
 state_machine = NodePath("StateMachine")
 
@@ -32,12 +35,30 @@ metadata/_custom_type_script = "uid://7u86blsnxm0u"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VisionSensor" unique_id=1742700639]
 
+[node name="MeleeSensor" type="Area2D" parent="." unique_id=52129452 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("5_3sqem")
+collision_shape = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://7u86blsnxm0u"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeSensor" unique_id=1515604935]
+
+[node name="InteractionSensor" type="Area2D" parent="." unique_id=1448890864 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("5_3sqem")
+collision_shape = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://7u86blsnxm0u"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionSensor" unique_id=227031445]
+
 [node name="Components" type="Node" parent="." unique_id=1143384871]
 
 [node name="AnimationComponent" type="Node" parent="Components" unique_id=1907226266 node_paths=PackedStringArray("anim_player", "face_dir_ray")]
 script = ExtResource("2_f5fle")
 anim_player = NodePath("../../AnimationPlayer")
 face_dir_ray = NodePath("../../FaceDirRay")
+
+[node name="BehaviorComponent" type="Node" parent="Components" unique_id=1222236404]
+script = ExtResource("4_88q1p")
+metadata/_custom_type_script = "uid://dqtr4htvaosj1"
 
 [node name="StateMachine" type="Node" parent="." unique_id=915002160 node_paths=PackedStringArray("body_states", "initial_body_state")]
 script = ExtResource("3_va6gu")

@@ -2,14 +2,36 @@
 
 [ext_resource type="Script" uid="uid://bih48np6vnb2x" path="res://root.gd" id="1_pq8q7"]
 [ext_resource type="Script" uid="uid://b6ac6s1cqshlm" path="res://system/input_config.gd" id="2_pyidc"]
+[ext_resource type="Script" uid="uid://dq22yk2lqkh6f" path="res://main/command/command.gd" id="3_bf3um"]
 [ext_resource type="PackedScene" uid="uid://bfbvvx2v6mw82" path="res://main/entity/player.tscn" id="3_vvh5c"]
 [ext_resource type="PackedScene" uid="uid://cavkh2e4gjjqu" path="res://main/entity/characters/thief.tscn" id="4_28aoi"]
+[ext_resource type="Script" uid="uid://ds7gr7f2m41x" path="res://main/command/move_to_target_position_command.gd" id="4_huihk"]
+[ext_resource type="Script" uid="uid://bphles00py4tq" path="res://main/command/command_set.gd" id="6_gd4vy"]
 
 [sub_resource type="Resource" id="Resource_pq8q7"]
 script = ExtResource("2_pyidc")
 game_state = 1
 allowed_actions = Array[StringName]([&"move_left", &"move_right", &"move_up", &"move_down"])
 metadata/_custom_type_script = "uid://b6ac6s1cqshlm"
+
+[sub_resource type="Resource" id="Resource_88q1p"]
+script = ExtResource("4_huihk")
+metadata/_custom_type_script = "uid://ds7gr7f2m41x"
+
+[sub_resource type="Resource" id="Resource_ifpsa"]
+script = ExtResource("4_huihk")
+target_position = Vector2(100, 100)
+metadata/_custom_type_script = "uid://ds7gr7f2m41x"
+
+[sub_resource type="Resource" id="Resource_bf3um"]
+script = ExtResource("4_huihk")
+target_position = Vector2(200, 100)
+metadata/_custom_type_script = "uid://ds7gr7f2m41x"
+
+[sub_resource type="Resource" id="Resource_3sqem"]
+script = ExtResource("6_gd4vy")
+commands = Array[ExtResource("3_bf3um")]([SubResource("Resource_88q1p"), SubResource("Resource_ifpsa"), SubResource("Resource_bf3um")])
+metadata/_custom_type_script = "uid://bphles00py4tq"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_aajxx"]
 vertices = PackedVector2Array(670.6875, 371.10938, -23.773438, 378.8828, -15.2109375, -10.0703125, 659.28125, -14.921875)
@@ -21,6 +43,7 @@ script = ExtResource("1_pq8q7")
 launch_mode = 1
 input_configs = Array[ExtResource("2_pyidc")]([SubResource("Resource_pq8q7")])
 thief = NodePath("NavigationRegion2D/Thief")
+command_set = SubResource("Resource_3sqem")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=627606895]
 navigation_polygon = SubResource("NavigationPolygon_aajxx")

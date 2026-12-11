@@ -20,9 +20,16 @@ enum Result {
 
 
 
+## Execute a specific [Command] in a [CommandSet]
+@export var result_command_indices: Dictionary[Result, int]
+
+## Change to a specific [BehaviorPhase] on a given Result
+@export var result_phase_indices: Dictionary[Result, int]
+
+
 var actor: Entity
 
-var target_entity: Entity
+var target: Entity
 
 var data:= {}
 
@@ -35,17 +42,35 @@ func execute(_data:= {}) -> Result:
 
 	data = _data
 
-	if data.has("actor"):
-
-		actor = data.actor
-
-	if data.has("target_entity"):
-
-		target_entity = data.target_entity
+	pull_command_data()
 
 	result = Result.SUCCESS
 
 	return result
+
+
+
+
+func cancel() -> void:
+
+	result = Result.CANCELLED
+
+	executed.emit()
+
+
+
+
+func pull_command_data() -> void:
+
+	if data.has("actor"):
+
+		actor = data.actor
+
+	if data.has("target"):
+
+		target = data.target
+
+
 
 
 

@@ -4,15 +4,80 @@
 [ext_resource type="Texture2D" uid="uid://bk2x0v886l5c8" path="res://system/textures/characters/thief_sprite_texture.png" id="2_3gnvd"]
 [ext_resource type="Script" uid="uid://debajxh25g8a8" path="res://main/entity/entity_def.gd" id="2_b6fn6"]
 [ext_resource type="Script" uid="uid://c22xjjn525bl3" path="res://main/component/movement_component.gd" id="4_7p0vb"]
-[ext_resource type="Script" uid="uid://dqtr4htvaosj1" path="res://main/component/behavior_component.gd" id="5_vdn5b"]
+[ext_resource type="Script" uid="uid://dqqsbv0f1gl7x" path="res://main/behavior/behavior_phase.gd" id="5_kkyg7"]
+[ext_resource type="Script" uid="uid://dnoarg5fhfufd" path="res://main/behavior/behavior.gd" id="6_bw13b"]
+[ext_resource type="Script" uid="uid://dq22yk2lqkh6f" path="res://main/command/command.gd" id="6_qj5or"]
+[ext_resource type="Script" uid="uid://ds7gr7f2m41x" path="res://main/command/move_to_target_position_command.gd" id="7_qj5or"]
+[ext_resource type="Script" uid="uid://dcmhn7kpwmjtu" path="res://main/command/delay_timer_command.gd" id="8_lb1r6"]
+[ext_resource type="Script" uid="uid://i5h58beqpfi4" path="res://main/command/move_to_melee_range_command.gd" id="10_8d4c2"]
 
 [sub_resource type="Resource" id="Resource_uhj5l"]
 script = ExtResource("2_b6fn6")
 entity_id = &"thief"
+move_speed = 60.0
 metadata/_custom_type_script = "uid://debajxh25g8a8"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhj5l"]
 size = Vector2(10, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lb1r6"]
+radius = 68.117546
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8vu5u"]
+radius = 6.0
+height = 20.0
+
+[sub_resource type="Resource" id="Resource_lb1r6"]
+script = ExtResource("7_qj5or")
+target_position = Vector2(100, 100)
+exact = true
+metadata/_custom_type_script = "uid://ds7gr7f2m41x"
+
+[sub_resource type="Resource" id="Resource_qj5or"]
+script = ExtResource("8_lb1r6")
+result_phase_indices = Dictionary[int, int]({
+1: 1
+})
+
+[sub_resource type="Resource" id="Resource_8d4c2"]
+script = ExtResource("5_kkyg7")
+commands = Array[ExtResource("6_qj5or")]([SubResource("Resource_lb1r6"), SubResource("Resource_qj5or")])
+metadata/_custom_type_script = "uid://dqqsbv0f1gl7x"
+
+[sub_resource type="Resource" id="Resource_cy3u4"]
+script = ExtResource("7_qj5or")
+target_position = Vector2(200, 100)
+exact = true
+metadata/_custom_type_script = "uid://ds7gr7f2m41x"
+
+[sub_resource type="Resource" id="Resource_cmfy7"]
+script = ExtResource("8_lb1r6")
+result_phase_indices = Dictionary[int, int]({
+1: 0
+})
+
+[sub_resource type="Resource" id="Resource_b3yss"]
+script = ExtResource("5_kkyg7")
+commands = Array[ExtResource("6_qj5or")]([SubResource("Resource_cy3u4"), SubResource("Resource_cmfy7")])
+metadata/_custom_type_script = "uid://dqqsbv0f1gl7x"
+
+[sub_resource type="Resource" id="Resource_7p0vb"]
+script = ExtResource("6_bw13b")
+phases = Array[ExtResource("5_kkyg7")]([SubResource("Resource_8d4c2"), SubResource("Resource_b3yss")])
+metadata/_custom_type_script = "uid://dnoarg5fhfufd"
+
+[sub_resource type="Resource" id="Resource_7k174"]
+script = ExtResource("10_8d4c2")
+
+[sub_resource type="Resource" id="Resource_cemjt"]
+script = ExtResource("5_kkyg7")
+commands = Array[ExtResource("6_qj5or")]([SubResource("Resource_7k174")])
+metadata/_custom_type_script = "uid://dqqsbv0f1gl7x"
+
+[sub_resource type="Resource" id="Resource_y13v6"]
+script = ExtResource("6_bw13b")
+phases = Array[ExtResource("5_kkyg7")]([SubResource("Resource_cemjt")])
+metadata/_custom_type_script = "uid://dnoarg5fhfufd"
 
 [node name="Thief" unique_id=1621238906 node_paths=PackedStringArray("components") instance=ExtResource("1_bubdy")]
 def = SubResource("Resource_uhj5l")
@@ -26,19 +91,33 @@ texture = ExtResource("2_3gnvd")
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_uhj5l")
 
+[node name="VisionSensor" parent="." index="2" unique_id=690603420]
+collision_layer = 0
+
+[node name="CollisionShape2D" parent="VisionSensor" index="0" unique_id=1742700639]
+shape = SubResource("CircleShape2D_lb1r6")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="MeleeSensor" parent="." index="3" unique_id=52129452]
+position = Vector2(0, -5)
+
+[node name="CollisionShape2D" parent="MeleeSensor" index="0" unique_id=1515604935]
+position = Vector2(8, 0)
+shape = SubResource("CapsuleShape2D_8vu5u")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
 [node name="MovementComponent" type="Node" parent="Components" parent_id_path=PackedInt32Array(1143384871) index="1" unique_id=2079124933 node_paths=PackedStringArray("nav_agent")]
 script = ExtResource("4_7p0vb")
 nav_agent = NodePath("../../NavigationAgent2D")
 metadata/_custom_type_script = "uid://c22xjjn525bl3"
 
-[node name="BehaviorComponent" type="Node" parent="Components" parent_id_path=PackedInt32Array(1143384871) index="2" unique_id=1427517003]
-script = ExtResource("5_vdn5b")
-temperament = 1
-metadata/_custom_type_script = "uid://dqtr4htvaosj1"
+[node name="BehaviorComponent" parent="Components" parent_id_path=PackedInt32Array(1143384871) index="2" unique_id=1222236404]
+default_behavior = SubResource("Resource_7p0vb")
+combat_behavior = SubResource("Resource_y13v6")
 
-[node name="NavigationAgent2D" parent="." index="4" unique_id=270897949]
+[node name="NavigationAgent2D" parent="." index="6" unique_id=270897949]
 avoidance_enabled = true
 debug_enabled = true
 
-[node name="FaceDirRay" parent="." index="6" unique_id=246732833]
-position = Vector2(0, -7)
+[node name="FaceDirRay" parent="." index="8" unique_id=246732833]
+position = Vector2(0, -5)

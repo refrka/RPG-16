@@ -77,12 +77,22 @@ func play_animation(anim_name: StringName) -> void:
 
 func _on_face_dir_updated(dir: Vector2) -> void:
 
+	entity.body_sprite.flip_h = dir.x < 0.0
+
+	if entity.melee_sensor:
+
+		entity.melee_sensor.rotation = dir.angle()
+
 	face_dir_ray.target_position = dir * 20.0
 
 
 
 
 func _on_move_velocity_applied(velocity: Vector2) -> void:
+
+	if velocity == Vector2.ZERO:
+
+		return
 
 	var new_face_dir = Utility.get_cardinal_vector(velocity)
 

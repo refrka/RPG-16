@@ -12,6 +12,10 @@ class_name Entity extends PhysicsBody2D
 
 @export var vision_sensor: Sensor
 
+@export var melee_sensor: Sensor
+
+@export var interaction_sensor: Sensor
+
 @export var components: Array[Component]
 
 @export var state_machine: StateMachine
@@ -40,6 +44,14 @@ func initialize() -> void:
 
 		vision_sensor.initialize(self)
 
+	if melee_sensor:
+
+		melee_sensor.initialize(self)
+
+	if interaction_sensor:
+
+		interaction_sensor.initialize(self)
+
 	for component in components:
 
 		component.initialize(self)
@@ -52,6 +64,8 @@ func initialize() -> void:
 
 
 
+
+
 func activate() -> void:
 
 	if active:
@@ -59,6 +73,18 @@ func activate() -> void:
 		return
 
 	active = true
+
+	if vision_sensor:
+
+		vision_sensor.activate()
+
+	if melee_sensor:
+
+		melee_sensor.activate()
+
+	if interaction_sensor:
+
+		interaction_sensor.activate()
 
 	components.map(func(c): c.activate())
 
@@ -74,6 +100,18 @@ func deactivate() -> void:
 		return
 
 	active = false
+
+	if vision_sensor:
+
+		vision_sensor.deactivate()
+
+	if melee_sensor:
+
+		melee_sensor.deactivate()
+
+	if interaction_sensor:
+
+		interaction_sensor.deactivate()
 
 	components.map(func(c): c.deactivate())
 
@@ -96,3 +134,16 @@ func get_component(script: Script) -> Component:
 			return component
 
 	return null
+
+
+
+
+func is_interactable() -> bool:
+
+	for component in component_registry.keys():
+
+		if component is InteractionComponent:
+
+			return true
+
+	return false

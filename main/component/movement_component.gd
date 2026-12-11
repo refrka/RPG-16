@@ -1,6 +1,8 @@
 class_name MovementComponent extends Component
 
 
+signal target_reached
+
 signal move_started
 
 signal move_ended
@@ -127,7 +129,7 @@ func get_nav_dir() -> Vector2:
 
 func set_nav_target(target_position: Vector2, exact:= false) -> void:
 
-	nav_agent.target_desired_distance = 0.1 if exact else 8.0
+	nav_agent.target_desired_distance = 1.0 if exact else 8.0
 
 	nav_agent.target_position = target_position
 
@@ -182,6 +184,7 @@ func update_inputs() -> void:
 
 
 
+
 func _on_velocity_computed(velocity: Vector2) -> void:
 
 	if not mode == MovementMode.NAV:
@@ -193,9 +196,12 @@ func _on_velocity_computed(velocity: Vector2) -> void:
 
 
 
+
 func _on_navigation_finished() -> void:
 
-	pass
+	nav_agent.target_desired_distance = 8.0
+
+	target_reached.emit()
 
 
 
